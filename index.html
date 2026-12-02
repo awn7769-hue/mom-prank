@@ -1,0 +1,88 @@
+HTML
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Scanner</title>
+
+<style>
+body {
+    background: #050505;
+    color: #00ff66;
+    font-family: monospace;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+h1 {
+    margin-top: 80px;
+    font-size: 25px;
+}
+
+p {
+    font-size: 17px;
+}
+
+.bar {
+    border: 2px solid #00ff66;
+    height: 22px;
+    max-width: 300px;
+    margin: 30px auto;
+}
+
+#progress {
+    background: #00ff66;
+    height: 100%;
+    width: 0%;
+}
+
+#result {
+    font-size: 23px;
+    margin-top: 40px;
+    color: #ff4d88;
+}
+</style>
+</head>
+
+<body>
+
+<h1>SYSTEM SCANNING...</h1>
+
+<p id="status">Initializing system...</p>
+
+<div class="bar">
+    <div id="progress"></div>
+</div>
+
+<h2 id="result"></h2>
+
+<script>
+let n = 0;
+
+let timer = setInterval(function() {
+
+    n += 10;
+
+    document.getElementById("progress").style.width = n + "%";
+
+    document.getElementById("status").innerText =
+    "Scanning... " + n + "%";
+
+    if (n >= 100) {
+
+        clearInterval(timer);
+
+        document.getElementById("status").innerText =
+        "SCAN COMPLETE!";
+
+        document.getElementById("result").innerText =
+        "❤️برا اقرا يابغل وفوت العب 😂❤️";
+
+    }
+
+}, 500);
+</script>
+
+</body>
+</html>
